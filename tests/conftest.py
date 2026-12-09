@@ -8,8 +8,8 @@ from sqlalchemy.pool import StaticPool
 
 os.environ["BANKCORE_API_KEY"] = "test-secret"
 
-from app.db import Base, get_db  # noqa: E402
-from app.main import app  # noqa: E402
+from app.db import Base, get_db
+from app.main import app
 
 
 @pytest.fixture()

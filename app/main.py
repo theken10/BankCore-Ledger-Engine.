@@ -3,14 +3,30 @@ from fastapi.responses import JSONResponse
 from sqlalchemy.orm import Session
 
 from app.db import get_db
-from app.schemas import AccountCreate, AccountOut, LedgerEntryOut, OutboxEventOut
-from app.schemas import ReconciliationOut, TransferCreate, TransferOut
+from app.schemas import (
+    AccountCreate,
+    AccountOut,
+    LedgerEntryOut,
+    OutboxEventOut,
+    ReconciliationOut,
+    TransferCreate,
+    TransferOut,
+)
 from app.security import require_api_key
-from app.services import DomainError, create_account, get_account, get_statement
-from app.services import get_transfer, list_pending_outbox, post_transfer, reconcile_account
+from app.services import (
+    DomainError,
+    create_account,
+    get_account,
+    get_statement,
+    get_transfer,
+    list_pending_outbox,
+    post_transfer,
+    reconcile_account,
+)
 
 app = FastAPI(
-    title="BankCore Ledger Engine", version="1.0.0",
+    title="BankCore Ledger Engine",
+    version="1.0.0",
     description="A Python API prototype for ledger-first banking transaction processing.",
 )
 

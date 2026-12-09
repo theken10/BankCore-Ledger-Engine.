@@ -19,7 +19,11 @@ def payload(source, destination, amount="35.50"):
 
 def test_health_is_public_and_business_api_requires_key(client):
     assert client.get("/health").status_code == 200
-    assert client.post("/api/v1/accounts", json={}).status_code == 401
+    response = client.post("/api/v1/accounts", json={
+        "owner_reference": "customer-unauth", "display_name": "Unauth",
+        "currency_code": "USD", "opening_balance": "10.00",
+    })
+    assert response.status_code == 401
 
 
 def test_transfer_ledger_and_reconciliation(client):

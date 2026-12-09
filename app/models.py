@@ -3,8 +3,15 @@ from decimal import Decimal
 from uuid import uuid4
 
 from sqlalchemy import (
-    CheckConstraint, DateTime, ForeignKey, Index, JSON, Numeric,
-    String, UniqueConstraint, func,
+    JSON,
+    CheckConstraint,
+    DateTime,
+    ForeignKey,
+    Index,
+    Numeric,
+    String,
+    UniqueConstraint,
+    func,
 )
 from sqlalchemy.orm import Mapped, mapped_column
 
